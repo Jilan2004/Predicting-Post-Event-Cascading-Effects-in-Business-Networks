@@ -2,7 +2,7 @@
 
 **Paper:** *Predicting Post-Event Cascading Effects in Business Networks Using Graph Neural Networks and Temporal Modeling*
 
----
+
 
 ## Overview
 
@@ -12,7 +12,7 @@ This project presents a graph-based deep learning framework for predicting **whi
 
 The key finding is that purely structural heuristics (degree centrality, PageRank) are near-useless for this task (AUC ≈ 0.49), while the GCN+LSTM model achieves **F1 = 0.67 and AUC = 0.91** — demonstrating that both graph topology and temporal dynamics are essential for accurate prediction.
 
----
+
 
 ## Motivation
 
@@ -22,16 +22,14 @@ Business networks are highly interconnected. A single high-degree node failure c
 - Risk is not a local property — it depends on a node's position in the network relative to the shock source
 - Disruption unfolds over time, making temporal modeling necessary on top of structural features
 
----
+
 
 ## Repository Structure
 
-```
+
 ├── business_network_schema.sql     Oracle SQL schema with sample data
 └── README.md                       This file
-```
 
----
 
 ## Database Schema
 
@@ -79,21 +77,19 @@ Two queries are included at the bottom of the file, as referenced in the paper's
 - **Node feature extraction** — selects active, clean-flagged nodes with their financial, sector, and size attributes for graph construction
 - **Edge extraction** — selects active directed edges above the noise threshold (dependency weight > 0.05)
 
----
 
 ## Cascade Simulation
 
 A node `v` becomes affected at time step `t` if the normalized influence it receives from already-affected upstream nodes exceeds its resilience threshold:
 
-```
+
 sum_j [ W_norm[v,j] * affected[j, t-1] ]  >  resilience(v) * 0.20
-```
+
 
 where `W_norm[v,j] = W[v,j] / max(1, in_degree(v))`.
 
 Disruption scenarios are simulated for T = 5 time steps starting from a single shock node, producing a binary label tensor indicating which nodes are affected at each step.
 
----
 
 ## Results
 
@@ -106,7 +102,6 @@ Disruption scenarios are simulated for T = 5 time steps starting from a single s
 | GCN + LSTM | **0.96** | 0.52 | **0.67** | 0.90 |
 | GCN + Transformer | 0.44 | 0.65 | 0.52 | 0.90 |
 
----
 
 ## Citation
 
@@ -114,7 +109,6 @@ If you use this work, please cite:
 
 > jilan Kourdi. (2026). *Predicting Post-Event Cascading Effects in Business Networks Using Graph Neural Networks and Temporal Modeling.*
 
----
 
 ## License
 
