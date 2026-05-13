@@ -112,7 +112,7 @@ Disruption scenarios are simulated for T = 5 time steps starting from a single s
 
 If you use this work, please cite:
 
-> Kourdi, Jilan. (2026). *Predicting Post-Event Cascading Effects in Business Networks Using Graph Neural Networks and Temporal Modeling.*
+> jilan Kourdi. (2026). *Predicting Post-Event Cascading Effects in Business Networks Using Graph Neural Networks and Temporal Modeling.*
 
 ---
 
